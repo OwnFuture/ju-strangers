@@ -1,0 +1,13 @@
+{
+  "name": "ju-strangers",
+  "version": "1.0.0",
+  "description": "Anonymous one-to-one text chat for Jahangirnagar University students (unofficial)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node smoke-test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" },
+  "license": "MIT"
+}

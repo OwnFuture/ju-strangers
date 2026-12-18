@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>জাবি স্ট্রেঞ্জার্স · JU Strangers</title>
+  <meta name="description" content="জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের জন্য: একজন অচেনা মানুষের সাথে শুধু টেক্সটে কথা বলো। সাইনআপ নেই। Text-only random chat made for JU.">
+  <meta name="theme-color" content="#eef5f1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="JU Strangers">
+      <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><use href="#bird-a" transform="translate(0 2)"/><use href="#bird-a" transform="translate(18 10) scale(.8)"/></svg>
+      <span class="brand-name" data-i18n="brand">জাবি স্ট্রেঞ্জার্স</span>
+    </a>
+    <div class="top-right">
+      <span class="online" id="online" hidden></span>
+      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="screen-home" class="screen home">
+      <div class="sky" aria-hidden="true">
+        <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice">
+          <g class="flock" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g class="b b1"><use href="#bird-a" transform="translate(168 22) scale(1)"/></g>
+            <g class="b b2"><use href="#bird-a" transform="translate(136 42) scale(0.85)"/></g>
+            <g class="b b3"><use href="#bird-a" transform="translate(220 42) scale(0.85)"/></g>
+            <g class="b b4"><use href="#bird-a" transform="translate(104 62) scale(0.7)"/></g>
+            <g class="b b5"><use href="#bird-a" transform="translate(256 62) scale(0.7)"/></g>
+            <g class="b b6"><use href="#bird-a" transform="translate(72 80) scale(0.55)"/></g>
+            <g class="b b7"><use href="#bird-a" transform="translate(292 80) scale(0.55)"/></g>
+          </g>
+          <path class="lake" d="M0 128 C60 120 120 134 180 127 C240 120 300 133 360 126 L360 150 L0 150Z"/>
+        </svg>
+      </div>
+      <h1 data-i18n="heroTitle">জাবির একজন অচেনা মানুষের সাথে কথা বলো</h1>
+      <p class="sub" data-i18n="heroSub">শুধু টেক্সট। সাইনআপ নেই।</p>
+
+      <label class="gate">
+        <input type="checkbox" id="gate">
+        <span><span data-i18n="gateText">আমার বয়স ১৮ বা তার বেশি এবং আমি</span> <button type="button" class="link" id="open-rules" data-i18n="rulesLink">নিয়মাবলী</button> <span data-i18n="gateText2">মেনে চলব।</span></span>
+      </label>
+      <button class="primary" id="start" type="button" disabled data-i18n="start">চ্যাট শুরু করো</button>
+
+      <ul class="facts">
+        <li data-i18n="fact1">প্রোফাইল বা সাইনআপ লাগে না</li>
+        <li data-i18n="fact2">চ্যাট সাময়িক, দুজনে বের হলেই মুছে যায়</li>
+        <li data-i18n="fact3">রিপোর্ট করা চ্যাট ছাড়া কিছুই জমা থাকে না</li>
+      </ul>
+    </section>
+
+    <!-- SEARCHING -->
+    <section id="screen-search" class="screen search" hidden>
+      <div class="meet" aria-hidden="true">
+        <svg viewBox="0 0 200 60"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <g class="m-left"><use href="#bird-a" transform="translate(10 18)"/></g><g class="m-right"><use href="#bird-a" transform="translate(166 18)"/></g>
+        </g></svg>
+      </div>
+      <p class="search-text" id="search-text" role="status" data-i18n="searching">কাউকে খুঁজছি…</p>
+      <button class="ghost" id="cancel-search" type="button" data-i18n="cancel">বাতিল</button>
+    </section>
+
+    <!-- CHAT -->
+    <section id="screen-chat" class="screen chat" hidden>
+      <div class="chat-bar">
+        <div class="chat-status" id="chat-status" role="status"></div>
+        <div class="chat-actions">
+          <button class="chip" id="btn-next" type="button" data-i18n="next">পরবর্তী</button>
+          <button class="chip" id="btn-report" type="button" data-i18n="report">রিপোর্ট</button>
+          <button class="chip" id="btn-block" type="button" data-i18n="block">ব্লক</button>
+          <button class="chip danger" id="btn-leave" type="button" data-i18n="leave">বের হও</button>
+        </div>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="typing" id="typing" hidden data-i18n="typing">টাইপ করছে…</div>
+      <div class="ended-bar" id="ended-bar" hidden>
+        <button class="primary" id="btn-new" type="button" data-i18n="newChat">নতুন কাউকে খোঁজো</button>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="1000" data-i18n-ph="placeholder" placeholder="মেসেজ লেখো…" aria-label="Message"></textarea>
+        <button class="send" type="submit" id="send" data-i18n="send">পাঠাও</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <span data-i18n="unofficial">এটি জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের অফিসিয়াল সাইট নয়।</span>
+    <button type="button" class="link" id="foot-rules" data-i18n="rulesLink">নিয়মাবলী</button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- DIALOGS -->
+  <dialog id="dlg-rules">
+    <h2 data-i18n="rulesTitle">নিয়মাবলী</h2>
+    <ul class="rules">
+      <li data-i18n="rule1">সবার সাথে সম্মান নিয়ে কথা বলো। গালিগালাজ, হয়রানি, ঘৃণামূলক বা অশ্লীল মেসেজ নিষিদ্ধ।</li>
+      <li data-i18n="rule2">স্প্যাম, বিজ্ঞাপন, কেনাবেচা বা প্রতারণার লিংক পাঠিও না।</li>
+      <li data-i18n="rule3">ফোন নম্বর, ঠিকানা বা আইডির মতো ব্যক্তিগত তথ্য অচেনা কাউকে দিও না।</li>
+      <li data-i18n="rule4">শুধু ১৮ বছর বা তার বেশি বয়সীরা ব্যবহার করতে পারবে।</li>
+      <li data-i18n="rule5">রিপোর্ট একজন মানুষ দেখে। মিথ্যা রিপোর্টে সতর্কতা বা নিষেধাজ্ঞা হতে পারে।</li>
+      <li data-i18n="rule6">চ্যাট সার্ভারে জমা থাকে না। শুধু রিপোর্ট করা চ্যাটের শেষ কিছু মেসেজ নিরাপত্তা যাচাইয়ের জন্য রাখা হয়।</li>
+    </ul>
+    <form method="dialog"><button class="primary" data-i18n="ok">বুঝেছি</button></form>
+  </dialog>
+
+  <dialog id="dlg-report">
+    <h2 data-i18n="reportTitle">রিপোর্ট করো</h2>
+    <p data-i18n="reportDesc">একটি কারণ বাছাই করো। চ্যাট শেষ হবে, সাম্প্রতিক মেসেজ যাচাইয়ের জন্য আমাদের কাছে যাবে, আর তুমি নতুন কাউকে পাবে।</p>
+    <div class="reasons">
+      <button type="button" class="reason" data-reason="spam"><strong data-i18n="r_spam">স্প্যাম বা বিজ্ঞাপন</strong><span data-i18n="r_spam_d">প্রচার, প্রতারণা, লিংক</span></button>
+      <button type="button" class="reason" data-reason="bot"><strong data-i18n="r_bot">বট বা এআই</strong><span data-i18n="r_bot_d">মানুষ নয়, এআই অ্যাপের মতো উত্তর</span></button>
+      <button type="button" class="reason" data-reason="abuse"><strong data-i18n="r_abuse">গালিগালাজ বা হয়রানি</strong><span data-i18n="r_abuse_d">হুমকি, অপমান, যৌন বা ঘৃণামূলক মেসেজ</span></button>
+      <button type="button" class="reason" data-reason="unsafe"><strong data-i18n="r_unsafe">১৮ বছরের কম বা বিপদে আছে</strong><span data-i18n="r_unsafe_d">বয়স কম মনে হচ্ছে, বা কেউ বিপদে থাকতে পারে</span></button>
+    </div>
+    <form method="dialog"><button class="ghost" data-i18n="cancel">বাতিল</button></form>
+  </dialog>
+
+  <dialog id="dlg-block">
+    <h2 data-i18n="blockTitle">এই অচেনা মানুষকে ব্লক করবে?</h2>
+    <p data-i18n="blockDesc">চ্যাট শেষ হবে এবং আবার তার সাথে মিলিয়ে দেওয়া হবে না।</p>
+    <div class="row">
+      <form method="dialog"><button class="ghost" data-i18n="cancel">বাতিল</button></form>
+      <button class="primary danger-fill" id="confirm-block" type="button" data-i18n="block">ব্লক</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-leave">
+    <h2 data-i18n="leaveTitle">চ্যাট ছেড়ে যাবে?</h2>
+    <p data-i18n="leaveDesc">অপরজন দেখতে পাবে যে তুমি চলে গেছ। এই চ্যাটে আর ফিরতে পারবে না।</p>
+    <div class="row">
+      <form method="dialog"><button class="ghost" data-i18n="stay">থাকো</button></form>
+      <button class="primary danger-fill" id="confirm-leave" type="button" data-i18n="leaveBtn">চ্যাট ছাড়ো</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-safety">
+    <h2 data-i18n="safeTitle">তুমি একা নও</h2>
+    <p data-i18n="safeDesc">মনে হচ্ছে তুমি খুব কঠিন সময় পার করছ। তুমি গুরুত্বপূর্ণ, আর সাহায্য এখনই পাওয়া যায়।</p>
+    <ul class="rules">
+      <li><strong data-i18n="safe1a">এখনই বিপদে আছ?</strong> <span data-i18n="safe1b">বাংলাদেশে ৯৯৯-এ কল করো।</span></li>
+      <li><strong>কান পেতে রই</strong> <span data-i18n="safe2">বিনামূল্যে ও গোপনে মানসিক সহায়তা:</span> <a href="tel:+8809612119911">+880 9612-119911</a></li>
+      <li data-i18n="safe3">আজই কোনো বন্ধু, পরিবারের সদস্য বা শিক্ষকের সাথে কথা বলো।</li>
+    </ul>
+    <div class="row">
+      <a class="primary link-btn" href="tel:999" data-i18n="call999">৯৯৯-এ কল করো</a>
+      <a class="primary link-btn" href="tel:+8809612119911" data-i18n="callKpr">কান পেতে রই-তে কল করো</a>
+    </div>
+    <div class="row">
+      <button class="ghost" id="safe-end" type="button" data-i18n="endChat">চ্যাট শেষ করো</button>
+      <form method="dialog"><button class="ghost" data-i18n="imOk">আমি ঠিক আছি, চালিয়ে যাই</button></form>
+    </div>
+  </dialog>
+
+  <!-- shared bird shape: two wings, drawn once and reused -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <g id="bird-a"><path d="M0 8 Q6 0 12 7 Q18 0 24 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </defs>
+  </svg>
+
+  <script src="/app.js"></script>
+</body>
+</html>
